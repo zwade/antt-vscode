@@ -1,0 +1,7 @@
+AnTT for VS Code (unofficial)
+Copyright (c) 2026 Zachary Wade. Licensed under the MIT License (LICENSE).
+
+This product includes software from AnTT:
+  syntaxes/antt.tmLanguage.json, copied unmodified from editors/antt.tmLanguage.json.
+  Copyright 2026 Anthropic PBC. Licensed under the Apache License, Version 2.0
+  (syntaxes/LICENSE-APACHE-2.0).

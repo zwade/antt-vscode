@@ -1,16 +1,33 @@
 {
   "name": "antt",
-  "displayName": "AnTT",
-  "description": "AnTT language support: highlighting, diagnostics, goals, hover, go-to-definition and formatting via `antt lsp`.",
+  "displayName": "AnTT (unofficial)",
+  "description": "Unofficial AnTT support: diagnostics, goals, hover, go-to-definition, formatting, project checking and \\-abbreviations for Unicode.",
   "version": "0.2.0",
-  "license": "Apache-2.0",
-  "publisher": "local",
+  "license": "(MIT AND Apache-2.0)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zwade/antt-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zwade/antt-vscode/issues"
+  },
+  "homepage": "https://github.com/zwade/antt-vscode#readme",
+  "publisher": "zwad3",
   "engines": {
     "vscode": "^1.91.0"
   },
   "categories": [
     "Programming Languages",
     "Formatters"
+  ],
+  "keywords": [
+    "antt",
+    "proof assistant",
+    "type theory",
+    "cubical",
+    "theorem prover",
+    "rattle",
+    "lsp"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [

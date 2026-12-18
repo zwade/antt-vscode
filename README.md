@@ -1,4 +1,8 @@
-# AnTT for VS Code
+# AnTT for VS Code (unofficial)
+
+This is a community extension, not affiliated with or endorsed by Anthropic. AnTT itself is an unmaintained research preview from Anthropic.
+
+![The Declarations panel beside an AnTT file](images/screenshot.png)
 
 A thin client for `antt lsp`. It provides:
 
@@ -45,4 +49,6 @@ code --install-extension antt-0.2.0.vsix
 - `antt.libPath`: AnTT's `lib/` folder, the one whose `antt-project.json` names `std`. **AnTT: New Project** mounts it as `std`. If empty, the extension looks above the `antt` binary, as in a repo build.
 - `antt.trace.server`: `off`, `messages` or `verbose`.
 
-The grammar in `syntaxes/` is copied from `antt/editors/antt.tmLanguage.json` (Apache-2.0).
+## License
+
+MIT (see [LICENSE](LICENSE)). The exception is `syntaxes/antt.tmLanguage.json`, which is copied from AnTT (`editors/antt.tmLanguage.json`, Copyright 2026 Anthropic PBC) and stays under Apache-2.0. See [NOTICE](NOTICE).

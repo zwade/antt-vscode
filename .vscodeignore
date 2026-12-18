@@ -6,3 +6,4 @@ tsconfig.json
 resources/logo/logo*.svg
 resources/logo/icon.svg
 resources/logo/logo-*.png
+images/**
