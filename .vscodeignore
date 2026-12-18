@@ -1,0 +1,8 @@
+src/**
+node_modules/**
+tsconfig.json
+**/*.map
+.gitignore
+resources/logo/logo*.svg
+resources/logo/icon.svg
+resources/logo/logo-*.png

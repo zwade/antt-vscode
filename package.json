@@ -1,0 +1,193 @@
+{
+  "name": "antt",
+  "displayName": "AnTT",
+  "description": "AnTT language support: highlighting, diagnostics, goals, hover, go-to-definition and formatting via `antt lsp`.",
+  "version": "0.2.0",
+  "license": "Apache-2.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/antt-project.json"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "antt",
+        "aliases": [
+          "AnTT",
+          "antt"
+        ],
+        "extensions": [
+          ".antt"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./resources/logo/file-black.svg",
+          "dark": "./resources/logo/file-white.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "antt",
+        "scopeName": "source.antt",
+        "path": "./syntaxes/antt.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "antt.restartServer",
+        "title": "AnTT: Restart Language Server"
+      },
+      {
+        "command": "antt.newProject",
+        "title": "AnTT: New Project…"
+      },
+      {
+        "command": "antt.checkProject",
+        "title": "AnTT: Check Project",
+        "icon": "$(play)"
+      },
+      {
+        "command": "antt.showUnfinished",
+        "title": "AnTT: Show Only Unfinished",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "antt.showAll",
+        "title": "AnTT: Show All Declarations",
+        "icon": "$(filter-filled)"
+      },
+      {
+        "command": "antt.reveal",
+        "title": "AnTT: Reveal Declaration"
+      }
+    ],
+    "configuration": {
+      "title": "AnTT",
+      "properties": {
+        "antt.path": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the `antt` binary. Empty means look it up on `PATH`.",
+          "scope": "machine-overridable"
+        },
+        "antt.libPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "AnTT's `lib/` folder: the one whose `antt-project.json` names `std`. **AnTT: New Project** mounts it as `std`. Empty means look for it above the `antt` binary, as in a repo build."
+        },
+        "antt.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Trace LSP traffic to the AnTT output channel."
+        },
+        "antt.checkOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check the project (antt report) whenever an .antt file is saved, and when the workspace opens."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[antt]": {
+        "editor.semanticHighlighting.enabled": true
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "antt",
+          "title": "AnTT",
+          "icon": "resources/antt.svg"
+        }
+      ]
+    },
+    "views": {
+      "antt": [
+        {
+          "id": "anttDeclarations",
+          "name": "Declarations",
+          "icon": "resources/antt.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "anttDeclarations",
+        "contents": "No check has run yet.\n[Check Project](command:antt.checkProject)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "antt.checkProject",
+          "when": "resourceLangId == antt",
+          "group": "navigation"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "antt.checkProject",
+          "when": "view == anttDeclarations",
+          "group": "navigation@1"
+        },
+        {
+          "command": "antt.showUnfinished",
+          "when": "view == anttDeclarations && !antt.onlyUnfinished",
+          "group": "navigation@2"
+        },
+        {
+          "command": "antt.showAll",
+          "when": "view == anttDeclarations && antt.onlyUnfinished",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "antt.reveal",
+          "when": "false"
+        },
+        {
+          "command": "antt.showUnfinished",
+          "when": "false"
+        },
+        {
+          "command": "antt.showAll",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js --sourcemap",
+    "watch": "npm run build -- --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run typecheck && npm run build -- --minify && vsce package --no-dependencies",
+    "vscode:prepublish": "npm run build -- --minify"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.91.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0"
+  },
+  "icon": "resources/logo/icon-128.png"
+}
